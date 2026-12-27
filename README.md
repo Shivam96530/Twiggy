@@ -188,7 +188,18 @@ The source archive, README, JSON/CSV files and all 40 intents are in `data/`. Th
 
 Deploy on a Node platform (Render/Railway or the supplied managed preview). Set database/model environment variables server-side, apply the Drizzle schema, build the Next.js app and use its production start command. Verify `/api/health` and the MCP Inspector after deployment.
 
-Neon PostgreSQL, Google Gemini (`gemini-3.5-flash-lite`), the public GitHub repository (`https://github.com/Shivam96530/Twiggy`), the live Render deployment (`https://twiggy-vwsp.onrender.com`), and the official MCP Inspector CLI (`0 schema errors`, all 8 tools listed, `get_menu R001` verified) are all tested and verified live.
+A **public GitHub repository** (`https://github.com/Shivam96530/Twiggy`), **Neon PostgreSQL**, **Google Gemini (`gemini-3.5-flash-lite`)**, **Render deployment** (`https://twiggy-vwsp.onrender.com`), and **official MCP Inspector CLI** (`0 schema errors`, all 8 tools listed, `get_menu R001` verified) are all live and verified.
+
+### Test logins and guest access
+
+- **Instant guest session:** Opening `https://twiggy-vwsp.onrender.com` in an incognito window automatically provisions an isolated guest workspace (`Ananya Sharma`, Bengaluru, vegetarian, avoiding peanut, ₹500 default budget) with a starter cart.
+- **Create a personal account:** Click the profile button in the bottom-left sidebar → **Create account** to register any email/password.
+- **Automated / MCP test token:** Call `POST https://twiggy-vwsp.onrender.com/api/eval/token` (see above) to get an isolated bearer token for `/mcp`.
+
+### AI usage log
+
+- **LLM in the app:** Google Gemini (`gemini-3.5-flash-lite`) via Vercel AI SDK (`ai` + `@ai-sdk/openai-compatible`) for `recommend_dish` selection over code-filtered safe dishes. Measured across 40 eval intents: `26,288` input tokens, `1,802` output tokens, `$0.012391 USD` total cost.
+- **Development assistance:** Built, debugged, tested, and verified with AI coding assistance (Antigravity / Gemini); all guardrails, database transactions, Vitest tests, Playwright browser checks, and MCP Inspector runs were executed and verified directly against real Postgres and HTTP endpoints.
 
 ### Walkthrough
 

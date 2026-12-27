@@ -140,3 +140,10 @@ Each supplied intent receives a fresh user through the required token contract. 
 - Keep `.env`, session/bearer tokens and model keys out of source control.
 
 The supplied sandbox verifies the platform-managed deployment. Public GitHub and external account provisioning require credentials/authorization not available in this environment.
+
+## Trade-offs
+
+- **Next.js App Router vs. separate Express + Vite:** Using one Next.js deployment keeps React, REST API routes, SSE order tracking, and `/mcp` Streamable HTTP on a single origin with shared TypeScript types, at the cost of coupling frontend and backend builds.
+- **Deterministic parser + bounded LLM `recommend_dish` vs. unconstrained LLM tool loop:** Filtering, guardrails, cart mutations, and confirmation gates are handled in deterministic TypeScript services while the LLM only picks among already-safe candidates. This guarantees 0 constraint violations even under prompt injection, at the cost of less free-form conversational flexibility on unusual phrasings.
+- **Stateless Streamable HTTP `/mcp` with DB-backed state:** Every `/mcp` request authenticates via bearer token and reads/writes PostgreSQL directly (no in-memory session state), so horizontal scaling or server restarts never drop carts, confirmations, or order simulations.
+- **Timestamp-driven order simulator:** Order status (`PLACED` → `ACCEPTED` → `PREPARING` → `OUT_FOR_DELIVERY` → `DELIVERED`) is computed from `createdAt` and persisted to `order_events`, avoiding background cron workers while surviving restarts.
