@@ -9,6 +9,8 @@ page.on('pageerror', e => errors.push(e.message));
 async function check(name, action) { await action(); checks.push({ check: name, passed: true }); console.log(`PASS ${name}`); }
 try {
   await page.goto(origin, { waitUntil: 'networkidle' });
+  const guestBtn = page.getByRole('button', { name: 'Keep exploring as a guest' });
+  if (await guestBtn.isVisible()) await guestBtn.click();
   await expect(page.getByRole('heading', { name: 'Good food. Great choices.' })).toBeVisible();
   await check('desktop layout has no horizontal overflow', async () => { assert.equal(await page.evaluate(() => document.body.scrollWidth), 1440); await expect(page.locator('.inspiration .food-card')).toHaveCount(3); });
   await check('preferences save and persist', async () => { await page.getByRole('button', { name: 'Food preferences', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Food that fits you.' })).toBeVisible(); await page.locator('#profile-budget').fill('650'); await page.getByRole('button', { name: 'Save preferences', exact: true }).click(); await expect(page.getByRole('button', { name: 'Preferences saved', exact: true })).toBeVisible(); });
@@ -24,6 +26,8 @@ try {
   await page.screenshot({ path: 'artifacts/genie-preferences.png', fullPage: true });
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
   await mobile.goto(origin, { waitUntil: 'networkidle' });
+  const mobileGuestBtn = mobile.getByRole('button', { name: 'Keep exploring as a guest' });
+  if (await mobileGuestBtn.isVisible()) await mobileGuestBtn.click();
   await check('mobile layout and navigation work without overflow', async () => { assert.equal(await mobile.evaluate(() => document.body.scrollWidth), 390); await mobile.getByRole('button', { name: 'Open navigation' }).click(); await mobile.getByRole('button', { name: 'Discover food', exact: true }).click(); await expect(mobile.locator('.dish-discovery-grid .food-card').first()).toBeVisible({ timeout: 20000 }); });
   await mobile.screenshot({ path: 'artifacts/genie-mobile-discovery.png', fullPage: true });
   assert.deepEqual(errors, []);
