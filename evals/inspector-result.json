@@ -1,0 +1,1 @@
+{"error":{"code":"auth_required","message":"Error POSTing to endpoint: {\"sandboxId\":\"ir4kvgus6s5i2lly13sfp\",\"message\":\"Sandbox is secured with traffic access token. Token header 'e2b-traffic-access-token' is missing\",\"code\":403}","status":403}}

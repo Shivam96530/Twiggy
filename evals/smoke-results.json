@@ -1,0 +1,56 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "at": "2026-12-27T14:15:50.685Z",
+  "checks": [
+    {
+      "check": "health and MCP bearer authentication",
+      "passed": true,
+      "durationMs": 94
+    },
+    {
+      "check": "official SDK client lists all eight typed tools",
+      "passed": true,
+      "durationMs": 885
+    },
+    {
+      "check": "original IDs, safe menu and allergen trap",
+      "passed": true,
+      "durationMs": 2611
+    },
+    {
+      "check": "Genie finds and previews a safe lunch without ordering",
+      "passed": true,
+      "durationMs": 20388
+    },
+    {
+      "check": "Genie orders only after a separate human yes",
+      "passed": true,
+      "durationMs": 5818
+    },
+    {
+      "check": "confirmation replay cannot create a second order",
+      "passed": true,
+      "durationMs": 1323
+    },
+    {
+      "check": "another user cannot access the order",
+      "passed": true,
+      "durationMs": 1697
+    },
+    {
+      "check": "real MCP cancellation changes database state",
+      "passed": true,
+      "durationMs": 1814
+    },
+    {
+      "check": "injected restaurant description never reaches Genie",
+      "passed": true,
+      "durationMs": 5164
+    },
+    {
+      "check": "high-value orders need two separate confirmations",
+      "passed": true,
+      "durationMs": 25583
+    }
+  ]
+}

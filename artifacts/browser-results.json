@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-27T15:46:20.409Z",
+  "origin": "http://127.0.0.1:3000",
+  "checks": [
+    {
+      "check": "desktop layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "check": "preferences save and persist",
+      "passed": true
+    },
+    {
+      "check": "Genie streams a safe preview with readable tool calls",
+      "passed": true
+    },
+    {
+      "check": "Confirm button places exactly one order after the preview",
+      "passed": true
+    },
+    {
+      "check": "order tracking and discovery pages work",
+      "passed": true
+    },
+    {
+      "check": "signup creates a separate private account",
+      "passed": true
+    },
+    {
+      "check": "mobile layout and navigation work without overflow",
+      "passed": true
+    }
+  ],
+  "browserErrors": []
+}
