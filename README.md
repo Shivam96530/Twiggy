@@ -4,9 +4,9 @@
 
 ## Live preview
 
-https://3000-ir4kvgus6s5i2lly13sfp.e2b.app
+https://twiggy-vwsp.onrender.com
 
-The preview is platform-managed and includes PostgreSQL and `/api/health`. The supplied sandbox uses Next.js App Router rather than the brief's suggested Express/Vite split, keeping React, API routes, SSE, and MCP in one deployment. The supplied later brief explicitly allows any stack. See [ARCHITECTURE.md](ARCHITECTURE.md).
+The app is deployed on Render with Neon PostgreSQL, `/api/health`, and authenticated Streamable HTTP `/mcp`. Next.js App Router keeps React, API routes, SSE, and MCP in one TypeScript deployment (the brief explicitly allows any stack). See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What works
 
@@ -66,7 +66,7 @@ For your own personal token, open **MCP connection → Generate token** while si
 
 ## MCP server
 
-Endpoint: `https://3000-ir4kvgus6s5i2lly13sfp.e2b.app/mcp`
+Endpoint: `https://twiggy-vwsp.onrender.com/mcp`
 
 Transport: Streamable HTTP, stateless JSON responses, official `@modelcontextprotocol/sdk`. Authentication: per-user bearer token. GET/DELETE return 405 by design.
 
@@ -91,7 +91,7 @@ In `~/.cursor/mcp.json` or `.cursor/mcp.json`, with `TWIGGY_MCP_TOKEN` set in yo
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "https://3000-ir4kvgus6s5i2lly13sfp.e2b.app/mcp",
+      "url": "https://twiggy-vwsp.onrender.com/mcp",
       "headers": {"Authorization": "Bearer ${env:TWIGGY_MCP_TOKEN}"}
     }
   }
@@ -107,7 +107,7 @@ Use a native remote connector if supported. For older clients, the documented `m
   "mcpServers": {
     "twiggy-genie": {
       "command": "npx",
-      "args": ["mcp-remote", "https://3000-ir4kvgus6s5i2lly13sfp.e2b.app/mcp", "--transport", "http-only", "--header", "Authorization:${TWIGGY_AUTH}"],
+      "args": ["mcp-remote", "https://twiggy-vwsp.onrender.com/mcp", "--transport", "http-only", "--header", "Authorization:${TWIGGY_AUTH}"],
       "env": {"TWIGGY_AUTH": "Bearer YOUR_TOKEN"}
     }
   }
@@ -188,7 +188,7 @@ The source archive, README, JSON/CSV files and all 40 intents are in `data/`. Th
 
 Deploy on a Node platform (Render/Railway or the supplied managed preview). Set database/model environment variables server-side, apply the Drizzle schema, build the Next.js app and use its production start command. Verify `/api/health` and the MCP Inspector after deployment.
 
-Neon PostgreSQL, Google Gemini (`gemini-3.5-flash-lite`), and local MCP Inspector CLI (`0 schema errors`, all 8 tools listed) are verified. What still requires your external accounts: creating a **public GitHub repository**, deploying publicly (e.g. Render/Railway/Vercel without the E2B 403 traffic-token proxy), updating `APP_URL`, and running MCP Inspector against that public deployed URL. The source, PRD, dataset, tests and documentation are ready to commit and deploy without secrets.
+Neon PostgreSQL, Google Gemini (`gemini-3.5-flash-lite`), the public GitHub repository (`https://github.com/Shivam96530/Twiggy`), the live Render deployment (`https://twiggy-vwsp.onrender.com`), and the official MCP Inspector CLI (`0 schema errors`, all 8 tools listed, `get_menu R001` verified) are all tested and verified live.
 
 ### Walkthrough
 
