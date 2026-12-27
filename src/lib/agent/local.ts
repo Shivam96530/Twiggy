@@ -225,6 +225,7 @@ export async function runLocalConcierge(identity: Identity, client: Client, conv
     return previewUpdatedCart(`${replaced ? "I’ve updated your cart. " : ""}${naturalAssumptions(request, profile)}I picked ${selected.name} from ${selected.restaurantName}. ${selected.spiceLevel >= 3 ? "A little heat, just as you asked. " : ""}${profile.diet === "veg" ? "It fits your vegetarian diet" : `It fits your ${profile.diet} preferences`}${profile.allergens.length ? `, and I’ve checked your ${profile.allergens.map(a => a.replace(/_/g, " ")).join(" and ")} restriction` : ""}.`);
   }
   async function setRequestRestrictions(request: ReturnType<typeof parseFoodRequest>) {
+    if (!cart.items.length || cart.starterCart) await clearCart(identity.user.id);
     const { setRestrictions } = await import("@/lib/services/commerce");
     await setRestrictions(identity.user.id, { diet: request.diet ?? null, allergens: request.allergens, maxTotal: request.maxTotal ?? null, maxEta: request.maxEta ?? null, maxSpice: request.maxSpice ?? null });
   }

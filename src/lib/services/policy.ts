@@ -66,8 +66,11 @@ export function isRestaurantOpen(restaurant: Pick<Restaurant, "isOpen" | "openHo
   const minutes = (value: string) => { const [h, m] = value.split(":").map(Number); return h * 60 + m; };
   const [start, end] = parts.map(minutes);
   if (![start, end].every(Number.isFinite)) return false;
-  const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-  const current = ist.getHours() * 60 + ist.getMinutes();
+  const istParts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+  const h = Number(istParts.find(p => p.type === "hour")?.value);
+  const m = Number(istParts.find(p => p.type === "minute")?.value);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return false;
+  const current = h * 60 + m;
   return start < end ? current >= start && current < end : current >= start || current < end;
 }
 export function assertOpen(restaurant: Restaurant, now = new Date()): void {

@@ -372,7 +372,10 @@ export async function saveProfile(userId: string, input: Profile): Promise<Ident
     await tx.update(profiles).set({ address: input.address, lat: input.lat, lng: input.lng, city: input.city, diet: input.diet, allergens: [...new Set(input.allergens.map(normalizeAllergen))], budget: Math.round(input.budget), revision: record.revision + 1 }).where(eq(profiles.userId, userId));
     await tx.update(users).set({ name: input.name }).where(eq(users.id, userId));
     const [cart] = await tx.select().from(carts).where(eq(carts.userId, userId)).limit(1);
-    if (cart) await invalidateCartConfirmations(tx, cart.id);
+    if (cart) {
+      await tx.update(carts).set({ restrictions: emptyRestrictions(), updatedAt: new Date() }).where(eq(carts.id, cart.id));
+      await invalidateCartConfirmations(tx, cart.id);
+    }
     return userView(userId);
   });
 }
