@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle, Check, ChevronDown, CircleUserRound, LockKeyhole, MapPin, MessageCircle, Plug, ReceiptText, Search, ShoppingBag, SlidersHorizontal, X } from "lucide-react";
+import { AlertCircle, Check, ChevronDown, CircleUserRound, MapPin, MessageCircle, Plug, ReceiptText, Search, ShoppingBag, SlidersHorizontal, X } from "lucide-react";
 import { api, ApiError } from "@/lib/client-api";
 import { CITY_DEFAULTS } from "@/lib/cities";
 import { cities, money, type CartItemView, type CartView, type ChatMessage, type ConfirmationPreview, type DishMatch, type OrderView, type ToolTrace, type UserView, type Workspace } from "@/lib/types";
@@ -21,7 +21,7 @@ const isLive = (order: OrderView) => !["DELIVERED", "CANCELLED"].includes(order.
 export default function GenieApp({ initialWorkspace }: { initialWorkspace: Workspace }) {
   const [workspace, setWorkspace] = useState(initialWorkspace), [view, setView] = useState<View>("genie"), [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false), [input, setInput] = useState(""), [streaming, setStreaming] = useState(""), [liveTrace, setLiveTrace] = useState<ToolTrace[]>([]), [agentStatus, setAgentStatus] = useState("");
-  const [preview, setPreview] = useState<ConfirmationPreview | null>(null), [showAuth, setShowAuth] = useState(initialWorkspace.user.id === "preview"), [showConnect, setShowConnect] = useState(false);
+  const [preview, setPreview] = useState<ConfirmationPreview | null>(null), [showAuth, setShowAuth] = useState(false), [showConnect, setShowConnect] = useState(false);
   const [menuOpen, setMenuOpen] = useState<"location" | "account" | null>(null), [cartOpen, setCartOpen] = useState(false), [clearOpen, setClearOpen] = useState(false), [replaceDish, setReplaceDish] = useState<DishMatch | null>(null), [cancelTarget, setCancelTarget] = useState<OrderView | null>(null);
   const [toast, setToast] = useState<{ message: string; error: boolean } | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null), initialized = useRef(false), busyRef = useRef(false), toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null), headerRef = useRef<HTMLElement>(null);
@@ -55,11 +55,7 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
-    loadWorkspace(true)
-      .then(res => {
-        if (res.user.isGuest && !sessionStorage.getItem("genie_guest_dismissed")) setShowAuth(true);
-      })
-      .catch(e => notify(e instanceof Error ? e.message : "Couldn’t connect. Refresh to try again.", true));
+    loadWorkspace(true).catch(e => notify(e instanceof Error ? e.message : "Couldn’t connect. Refresh to try again.", true));
   }, [loadWorkspace, notify]);
   useEffect(() => {
     if (!ready || busy) return;
@@ -335,13 +331,6 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
               </div>
             )}
           </div>
-          {user.isGuest && (
-            <button type="button" onClick={() => setShowAuth(true)} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-ink px-4 text-[0.9375rem] font-bold text-ground shadow-lift transition-opacity hover:opacity-90">
-              <LockKeyhole size={16} />
-              <span className="hidden sm:inline">Sign in / Create account</span>
-              <span className="sm:hidden">Sign in</span>
-            </button>
-          )}
           <ThemeToggle />
           <div className="relative">
             <button type="button" className="icon-btn" onClick={() => setMenuOpen(menuOpen === "account" ? null : "account")} aria-expanded={menuOpen === "account"} aria-label="Your account">
