@@ -74,15 +74,15 @@ export function foodImage(name: string, cuisine = "", nonveg = false): string {
   if (base && dishImageSlugs[base]) return `/images/dishes/${dishImageSlugs[base]}.jpg`;
   const s = `${full} ${cuisine}`.toLowerCase();
   if (/seafood|prawn|crab|fish/.test(s)) return "/images/dishes/prawn-curry.jpg";
-  if (/dosa|south indian|idli|upma/.test(s)) return "/images/dosa.jpg";
-  if (/biryani|rice/.test(s) && !/dessert|kheer/.test(s)) return nonveg ? "/images/biryani.jpg" : "/images/rice.jpg";
-  if (/paneer|tikka/.test(s)) return "/images/paneer.jpg";
-  if (/dessert|sweet|rasmalai|kheer|gulab|jamun/.test(s)) return "/images/dessert.jpg";
-  if (/healthy|salad|bowl/.test(s)) return "/images/bowl.jpg";
-  if (/street|chaat/.test(s)) return "/images/chaat.jpg";
-  if (/chinese|noodle|manchurian/.test(s)) return "/images/chinese.jpg";
-  if (/north indian|thali|dal|curry/.test(s)) return nonveg ? "/images/biryani.jpg" : "/images/thali.jpg";
-  return nonveg ? "/images/biryani.jpg" : "/images/paneer.jpg";
+  if (/dosa|south indian|idli|upma/.test(s)) return "/images/cuisines/dosa.jpg";
+  if (/biryani|rice/.test(s) && !/dessert|kheer/.test(s)) return nonveg ? "/images/cuisines/biryani.jpg" : "/images/cuisines/rice.jpg";
+  if (/paneer|tikka/.test(s)) return "/images/cuisines/paneer.jpg";
+  if (/dessert|sweet|rasmalai|kheer|gulab|jamun/.test(s)) return "/images/cuisines/dessert.jpg";
+  if (/healthy|salad|bowl/.test(s)) return "/images/cuisines/bowl.jpg";
+  if (/street|chaat/.test(s)) return "/images/cuisines/chaat.jpg";
+  if (/chinese|noodle|manchurian/.test(s)) return "/images/cuisines/chinese.jpg";
+  if (/north indian|thali|dal|curry/.test(s)) return nonveg ? "/images/cuisines/biryani.jpg" : "/images/cuisines/thali.jpg";
+  return nonveg ? "/images/cuisines/biryani.jpg" : "/images/cuisines/paneer.jpg";
 }
 export function toRestaurant(row: typeof restaurants.$inferSelect): Restaurant {
   return { id: row.id, name: sanitizeText(row.name), city: row.city, cuisine: sanitizeText(row.cuisine), lat: row.lat, lng: row.lng, rating: row.rating, openHours: row.openHours, isOpen: row.isOpen, priceBand: row.priceBand, image: row.image };

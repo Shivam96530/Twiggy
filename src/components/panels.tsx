@@ -15,16 +15,16 @@ interface Discovery {
 
 function cuisinePhoto(cuisine: string, meatFree: boolean): string {
   const map: Record<string, string> = {
-    "South Indian": "/images/dosa.jpg",
-    "North Indian": meatFree ? "/images/thali.jpg" : "/images/paneer.jpg",
-    Chinese: "/images/chinese.jpg",
-    Biryani: meatFree ? "/images/dishes/veg-dum-biryani.jpg" : "/images/biryani.jpg",
-    "Street Food": "/images/chaat.jpg",
-    Healthy: "/images/bowl.jpg",
+    "South Indian": "/images/cuisines/dosa.jpg",
+    "North Indian": meatFree ? "/images/cuisines/thali.jpg" : "/images/cuisines/paneer.jpg",
+    Chinese: "/images/cuisines/chinese.jpg",
+    Biryani: meatFree ? "/images/dishes/veg-dum-biryani.jpg" : "/images/cuisines/biryani.jpg",
+    "Street Food": "/images/cuisines/chaat.jpg",
+    Healthy: "/images/cuisines/bowl.jpg",
     Seafood: "/images/dishes/prawn-curry.jpg",
-    Desserts: "/images/dessert.jpg",
+    Desserts: "/images/cuisines/dessert.jpg",
   };
-  return map[cuisine] ?? "/images/thali.jpg";
+  return map[cuisine] ?? "/images/cuisines/thali.jpg";
 }
 
 /* Browse */

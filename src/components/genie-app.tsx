@@ -21,7 +21,7 @@ const isLive = (order: OrderView) => !["DELIVERED", "CANCELLED"].includes(order.
 export default function GenieApp({ initialWorkspace }: { initialWorkspace: Workspace }) {
   const [workspace, setWorkspace] = useState(initialWorkspace), [view, setView] = useState<View>("genie"), [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false), [input, setInput] = useState(""), [streaming, setStreaming] = useState(""), [liveTrace, setLiveTrace] = useState<ToolTrace[]>([]), [agentStatus, setAgentStatus] = useState("");
-  const [preview, setPreview] = useState<ConfirmationPreview | null>(null), [showAuth, setShowAuth] = useState(false), [showConnect, setShowConnect] = useState(false);
+  const [preview, setPreview] = useState<ConfirmationPreview | null>(null), [showAuth, setShowAuth] = useState(initialWorkspace.user.id === "preview"), [showConnect, setShowConnect] = useState(false);
   const [menuOpen, setMenuOpen] = useState<"location" | "account" | null>(null), [cartOpen, setCartOpen] = useState(false), [clearOpen, setClearOpen] = useState(false), [replaceDish, setReplaceDish] = useState<DishMatch | null>(null), [cancelTarget, setCancelTarget] = useState<OrderView | null>(null);
   const [toast, setToast] = useState<{ message: string; error: boolean } | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null), initialized = useRef(false), busyRef = useRef(false), toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null), headerRef = useRef<HTMLElement>(null);
@@ -55,7 +55,11 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
-    loadWorkspace(true).catch(e => notify(e instanceof Error ? e.message : "Couldn’t connect. Refresh to try again.", true));
+    loadWorkspace(true)
+      .then(res => {
+        if (res.user.isGuest && !sessionStorage.getItem("genie_guest_dismissed")) setShowAuth(true);
+      })
+      .catch(e => notify(e instanceof Error ? e.message : "Couldn’t connect. Refresh to try again.", true));
   }, [loadWorkspace, notify]);
   useEffect(() => {
     if (!ready || busy) return;
