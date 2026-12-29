@@ -29,7 +29,7 @@ async function dispatch(request: Request, context: Context): Promise<Response> {
   if (route === 'auth/guest' && method === 'POST') {
     await rateLimit(`guest:${clientKey(request)}`, 100, 3600000);
     const address = defaultAddress('Bengaluru');
-    const identity = await createIdentity({ name: 'Ananya Sharma', isGuest: true, profile: { name: 'Ananya Sharma', ...address, diet: 'veg', allergens: ['peanut'], budget: 500 } });
+    const identity = await createIdentity({ name: 'Shivam Gupta', isGuest: true, profile: { name: 'Shivam Gupta', ...address, diet: 'veg', allergens: ['peanut'], budget: 500 } });
     const recommendations = await getRecommendations(identity.user.id, 1);
     if (recommendations[0]) {
       try { await addToCart(identity.user.id, { dish_id: recommendations[0].id, quantity: 1, exclude_allergens: [] }); await db.update(carts).set({ starterCart: true }).where(eq(carts.userId, identity.user.id)); } catch { /* Closed restaurants never become a starter order. */ }
@@ -84,7 +84,7 @@ async function dispatch(request: Request, context: Context): Promise<Response> {
   if (path[0] === 'orders' && path.length === 3 && path[2] === 'cancel' && method === 'POST') return NextResponse.json(await cancelOrder(userId, uuid.parse(path[1])));
   if (route === 'conversations/new' && method === 'POST') { const conversation = await newConversation(userId); return NextResponse.json({ conversationId: conversation.id, messages: [] }); }
   if (route === 'trace' && method === 'GET') return NextResponse.json({ calls: await db.select().from(toolCalls).where(eq(toolCalls.userId, userId)).orderBy(desc(toolCalls.createdAt)).limit(100) });
-  if (route === 'config' && method === 'GET') return NextResponse.json({ assistantMode: process.env.LLM_API_KEY && process.env.LLM_MODEL ? 'connected' : 'built-in', model: process.env.LLM_MODEL ?? 'Built-in concierge', supportedCities: ['Bengaluru','Mumbai','Delhi','Hyderabad','Chennai','Pune'], supportedAllergens: ['peanut','tree_nut','dairy','gluten','soy','egg','shellfish'] });
+  if (route === 'config' && method === 'GET') return NextResponse.json({ assistantMode: process.env.LLM_API_KEY && process.env.LLM_MODEL ? 'connected' : 'built-in', model: process.env.LLM_MODEL ?? 'Built-in concierge', supportedCities: ['Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Pune'], supportedAllergens: ['peanut', 'tree_nut', 'dairy', 'gluten', 'soy', 'egg', 'shellfish'] });
   throw new CommerceError('NOT_FOUND', 'That API endpoint does not exist.', 'Check the API documentation.');
 }
 const handler = (request: Request, context: Context) => withApi(req => dispatch(req, context))(request);

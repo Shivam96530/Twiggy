@@ -1,11 +1,11 @@
 import restaurantData from "../../data/source/twiggy_genie_v1/restaurants.json";
 import dishData from "../../data/source/twiggy_genie_v1/dishes.json";
 import { cityCoordinates, foodImage } from "@/lib/catalog";
-import { calculateEta, fees, haversineKm, isRestaurantOpen, safeDish, sanitizeText } from "@/lib/services/policy";
+import { calculateEta, fees, haversineKm, isRestaurantOpen, safeDish } from "@/lib/services/policy";
 import type { CartView, DishMatch, Profile, Restaurant, Workspace } from "@/lib/types";
 
 export function landingWorkspace(): Workspace {
-  const profile: Profile = { name: "Ananya Sharma", city: "Bengaluru", ...cityCoordinates.Bengaluru, diet: "veg", allergens: ["peanut"], budget: 500 };
+  const profile: Profile = { name: "Shivam Gupta", city: "Bengaluru", ...cityCoordinates.Bengaluru, diet: "veg", allergens: ["peanut"], budget: 500 };
   const now = new Date();
   const restaurantMap = new Map(restaurantData.map(r => [r.id, r]));
   const restaurantView = (r: typeof restaurantData[number]): Restaurant => ({ id: r.id, name: r.name, city: r.city, cuisine: r.cuisine, lat: r.lat, lng: r.lng, rating: r.rating, openHours: r.open_hours, isOpen: r.is_open, priceBand: r.price_band, image: foodImage("", r.cuisine) });
@@ -27,4 +27,3 @@ export function landingWorkspace(): Workspace {
   const cart: CartView = { id: "preview", restaurantId: starter?.restaurantId ?? null, restaurantName: starter?.restaurantName ?? null, items: starter ? [{ id: `starter-${starter.id}`, dishId: starter.id, name: starter.name, quantity: 1, price: starter.price, image: starter.image, vegType: starter.vegType, allergens: starter.allergens ?? [], spiceLevel: starter.spiceLevel, prepMinutes: starter.prepMinutes }] : [], subtotal: starter?.price ?? 0, ...bill, total: (starter?.price ?? 0) + bill.deliveryFee + bill.platformFee + bill.taxes, etaMinutes: starter?.etaMinutes ?? null, warnings: [], blocked: false, itemCount: starter ? 1 : 0, starterCart: true };
   return { user: { id: "preview", name: profile.name, email: "", isGuest: true, profile }, cart, recommendations: chosen, orders: [], conversationId: "", messages: [], assistantMode: process.env.LLM_API_KEY && process.env.LLM_MODEL ? "connected" : "built-in" };
 }
-void sanitizeText;

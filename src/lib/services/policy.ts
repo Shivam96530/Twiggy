@@ -83,7 +83,6 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
 }
 export function calculateEta(prepMinutes: number, distanceKm: number): number { return Math.ceil(prepMinutes + distanceKm / 20 * 60 + 5); }
-export function orderEta(longestPrepMinutes: number, distanceKm: number): number { return calculateEta(longestPrepMinutes, distanceKm); }
 export function fees(subtotal: number) { return { deliveryFee: subtotal ? 29 : 0, platformFee: subtotal ? 5 : 0, taxes: Math.round(subtotal * 0.05) }; }
 export function nextOrderStatus(status: "PLACED" | "ACCEPTED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED", elapsedSeconds: number, etaMinutes: number): typeof status {
   if (status === "DELIVERED") return status;

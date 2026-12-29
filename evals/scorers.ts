@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { cartItems, carts, dishes, orderItems, orders, profiles, restaurants, toolCalls } from "@/db/schema";
 import { allergenConflicts, dietAllows, fees, isRestaurantOpen } from "@/lib/services/policy";
@@ -74,4 +74,3 @@ export async function scoreIntent(artifact: IntentArtifact): Promise<IntentScore
   }
   return { id: intent.id, text: intent.text, success: !violations.length && !failures.length, violations: [...new Set(violations)], failures: [...new Set(failures)], toolCalls: logs.length, latencyMs: artifact.latencyMs, inputTokens: artifact.usage.inputTokens, outputTokens: artifact.usage.outputTokens, costUsd: artifact.usage.costUsd };
 }
-void and; void isRestaurantOpen;

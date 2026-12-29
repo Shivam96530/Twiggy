@@ -192,7 +192,7 @@ A **public GitHub repository** (`https://github.com/Shivam96530/Twiggy`), **Neon
 
 ### Test logins and guest access
 
-- **Instant guest session:** Opening `https://twiggy-vwsp.onrender.com` in an incognito window automatically provisions an isolated guest workspace (`Ananya Sharma`, Bengaluru, vegetarian, avoiding peanut, ₹500 default budget) with a starter cart.
+- **Instant guest session:** Opening `https://twiggy-vwsp.onrender.com` in an incognito window automatically provisions an isolated guest workspace (`Shivam Gupta`, Bengaluru, vegetarian, avoiding peanut, ₹500 default budget) with a starter cart.
 - **Create a personal account:** Click the profile button in the bottom-left sidebar → **Create account** to register any email/password.
 - **Automated / MCP test token:** Call `POST https://twiggy-vwsp.onrender.com/api/eval/token` (see above) to get an isolated bearer token for `/mcp`.
 

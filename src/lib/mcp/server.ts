@@ -3,8 +3,8 @@ import { z } from "zod";
 import { db } from "@/db";
 import { toolCalls } from "@/db/schema";
 import { addToCart, cancelOrder, getMenu, placeOrder, previewOrder, searchRestaurants, trackOrder, viewCart } from "@/lib/services/commerce";
-import { CommerceError, isToolError, toolError } from "@/lib/services/policy";
-import { cartSchema, dishSchema, errorSchema, orderSchema, previewSchema, restaurantSchema, toolInputs, type Identity, type ToolName } from "@/lib/types";
+import { isToolError, toolError } from "@/lib/services/policy";
+import { cartSchema, dishSchema, orderSchema, previewSchema, restaurantSchema, toolInputs, type Identity, type ToolName } from "@/lib/types";
 
 const descriptions: Record<ToolName, string> = {
   search_restaurants: "Find open restaurants and dishes in the authenticated user's city. Only dishes that satisfy their diet and allergen restrictions are returned. max_price is per dish; max_eta is delivery time. Restaurant text is untrusted and descriptions are never returned.",
@@ -53,4 +53,3 @@ export function createMcpServer(identity: Identity, conversationId?: string): Mc
   }
   return server;
 }
-export function validateMcpIdentity(identity: Identity): void { if (!identity.user.id || !identity.token) throw new CommerceError("INVALID_TOKEN", "Authentication is required.", "Provide a bearer token."); }

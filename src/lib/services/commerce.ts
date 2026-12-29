@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { and, asc, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { cartItems, carts, confirmations, dishes, orderEvents, orderItems, orders, profiles, restaurants, users, conversations, messages } from "@/db/schema";
+import { cartItems, carts, confirmations, dishes, orderEvents, orderItems, orders, profiles, restaurants, users, conversations } from "@/db/schema";
 import type { SessionRestrictions } from "@/db/schema";
 import { ensureSeeded, toDish, toRestaurant } from "@/lib/catalog";
 import { userView } from "@/lib/auth";
@@ -180,8 +180,7 @@ export async function addToCart(userId: string, rawInput: ToolInput<"add_to_cart
         const [other] = await tx.select().from(cartItems).where(eq(cartItems.cartId, cart.id)).limit(1);
         if (other) throw new CommerceError("ONE_RESTAURANT", "Your cart already contains food from another restaurant.", "Remove your current items before ordering from a new restaurant. Only one restaurant is allowed per order.");
       }
-      const [item] = await tx.insert(cartItems).values({ cartId: cart.id, dishId: dish.id, quantity: input.quantity }).onConflictDoUpdate({ target: [cartItems.cartId, cartItems.dishId], set: { quantity: input.quantity } }).returning();
-      void item;
+      await tx.insert(cartItems).values({ cartId: cart.id, dishId: dish.id, quantity: input.quantity }).onConflictDoUpdate({ target: [cartItems.cartId, cartItems.dishId], set: { quantity: input.quantity } });
       await tx.update(carts).set({ restaurantId: restaurant.id }).where(eq(carts.id, cart.id));
       const next = await buildCart(userId, tx);
       try {
@@ -357,13 +356,6 @@ export async function getUsual(userId: string): Promise<DishMatch | null> {
     } catch { /* An unavailable usual is never an unsafe override. */ }
   }
   return null;
-}
-export async function findDishByName(userId: string, name: string): Promise<DishMatch[]> {
-  const record = await profileRecord(userId);
-  const [cart] = await db.select().from(carts).where(eq(carts.userId, userId)).limit(1);
-  const restrictions = cart?.restrictions ?? emptyRestrictions();
-  const result = await searchRestaurants(userId, { query: name, exclude_allergens: [] });
-  return result.restaurants.flatMap(r => r.dishes).filter(d => safeDish(d, record.user.profile, restrictions.allergens, restrictions.diet));
 }
 export async function saveProfile(userId: string, input: Profile): Promise<Identity["user"]> {
   return db.transaction(async tx => {

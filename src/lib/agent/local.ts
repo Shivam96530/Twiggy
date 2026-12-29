@@ -4,7 +4,7 @@ import type { conversations, ChatContext } from "@/db/schema";
 import { callMcpTool } from "@/lib/mcp/client";
 import { userView } from "@/lib/auth";
 import { clearCart, getUsual, tightenProfile } from "@/lib/services/commerce";
-import { allergenConflicts, ingredientAllergens, isClearYes, isToolError, normalizeAllergen } from "@/lib/services/policy";
+import { allergenConflicts, isClearYes } from "@/lib/services/policy";
 import { isGenericRequest, optionIndex, parseFoodRequest, requestedQuantity, naturalAssumptions } from "@/lib/agent/parse";
 import { noUsage, type AgentOutcome, type AgentStreamEvent } from "@/lib/agent/protocol";
 import { suggestDish } from "@/lib/agent/llm";
@@ -238,4 +238,3 @@ export async function runLocalConcierge(identity: Identity, client: Client, conv
   }
 }
 function formatCart(cart: CartView): string { return `Here’s what’s in your cart from ${cart.restaurantName}:\n\n${cart.items.map(i => `${i.quantity} × ${i.name} — ₹${i.price * i.quantity}`).join("\n")}\n\nTotal: ₹${cart.total}${cart.etaMinutes ? ` · ${cart.etaMinutes} minutes` : ""}`; }
-void normalizeAllergen; void ingredientAllergens; void isToolError;

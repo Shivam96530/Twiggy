@@ -99,6 +99,7 @@ export function ChatPanel(props: ChatPanelProps) {
     return (
       <section aria-label="Ask Genie" className="thin-bar h-full overflow-y-auto">
         <div className="mx-auto w-full max-w-4xl px-4 pt-8 pb-12 sm:px-8 sm:pt-[max(3rem,9vh)]">
+          <p className="mb-2 text-lg font-semibold text-rose-text">Hi {user.name.split(" ")[0] || "there"},</p>
           <h1 className="max-w-[16ch] text-[clamp(2.25rem,5.5vw,3.75rem)] leading-[1.02] font-bold tracking-[-0.025em] [font-stretch:114%]">What do you feel like eating?</h1>
           <p className="mt-4 max-w-[52ch] text-lg text-soft">Say it the way you’d tell a friend. Genie finds a dish that fits, builds the bill, and waits for your yes.</p>
           <div className="mt-7">

@@ -2,7 +2,6 @@ import { z } from "zod";
 
 export const diets = ["veg", "jain", "eggetarian", "nonveg"] as const;
 export const cities = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"] as const;
-export const allergenNames = ["peanut", "tree_nut", "dairy", "gluten", "soy", "egg", "shellfish"] as const;
 export const orderStatuses = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] as const;
 export type Diet = (typeof diets)[number];
 export type OrderStatus = (typeof orderStatuses)[number];
@@ -64,7 +63,6 @@ export interface OrderView {
   deliveryAddress: string; cancellable: boolean; events: { status: OrderStatus; at: string }[];
 }
 export interface ToolError { code: string; message: string; suggestion: string }
-export type ServiceResult<T> = T | ToolError;
 export interface ToolTrace { id: string; name: string; input: Record<string, unknown>; status: "running" | "success" | "error"; durationMs?: number; output?: unknown }
 export interface ChatMessage {
   id: string; role: "user" | "assistant"; content: string; dishes?: DishMatch[]; trace?: ToolTrace[];
@@ -72,7 +70,6 @@ export interface ChatMessage {
 }
 export interface Workspace { user: UserView; cart: CartView; orders: OrderView[]; conversationId: string; messages: ChatMessage[]; recommendations: DishMatch[]; assistantMode: "connected" | "built-in"; pendingPreview?: ConfirmationPreview }
 
-export const errorSchema = z.object({ code: z.string(), message: z.string(), suggestion: z.string() });
 export const dishSchema = z.object({
   id: z.string(), restaurantId: z.string(), name: z.string(), vegType: z.enum(["veg", "egg", "nonveg"]),
   jainFriendly: z.boolean(), spiceLevel: z.number(), allergens: z.array(z.string()).nullable(), allergenDataKnown: z.boolean(),

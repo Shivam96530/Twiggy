@@ -49,10 +49,6 @@ export async function authenticateToken(token: string): Promise<Identity> {
   if (!record) throw new CommerceError("INVALID_TOKEN", "This session or bearer token is invalid or expired.", "Sign in again, or request a fresh test token.");
   return { user: await userView(record.userId), token };
 }
-export async function createEvalUser(input: { diet: Profile["diet"]; allergens: string[]; city: string; budget?: number }): Promise<Identity> {
-  const address = defaultAddress(input.city);
-  return createIdentity({ name: "Eval diner", isGuest: true, profile: { ...address, name: "Eval diner", diet: input.diet, allergens: input.allergens.map(a => a.toLowerCase()), budget: Math.round(input.budget ?? 500) } }, "eval");
-}
 export async function revokeToken(token: string): Promise<void> { await db.delete(apiTokens).where(eq(apiTokens.hash, hashToken(token))); }
 export async function rateLimit(key: string, limit: number, windowMs: number): Promise<void> {
   const now = new Date();

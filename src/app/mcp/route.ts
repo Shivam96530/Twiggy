@@ -1,8 +1,8 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { authenticateToken, rateLimit } from "@/lib/auth";
-import { bearerToken, clientKey } from "@/lib/http";
+import { clientKey } from "@/lib/http";
 import { createMcpServer } from "@/lib/mcp/server";
-import { CommerceError, toolError } from "@/lib/services/policy";
+import { toolError } from "@/lib/services/policy";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
