@@ -293,7 +293,7 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
   }
   const askDish = (dish: DishMatch) => void sendMessage(`I'd like ${dish.name} from ${dish.restaurantName}.`);
   const cartDishIds = new Set(cart.items.map(item => item.dishId));
-  const showCart = view === "genie" || view === "discover";
+  const showCart = (view === "genie" || view === "discover") && cart.items.length > 0;
   const cartProps = { cart, preview, user, busy: busy || !ready, onQuantity: changeQuantity, onClear: () => setClearOpen(true), onConfirm: confirmOrder, onPreferences: () => openView("preferences"), onBrowse: () => openView("discover") };
   const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left font-medium hover:bg-sunken";
 
