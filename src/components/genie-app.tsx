@@ -53,6 +53,21 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
   }, [initialWorkspace.user.id]);
 
   useEffect(() => {
+    window.history.replaceState({ view: "genie" }, "");
+    const onPopState = (event: PopStateEvent) => {
+      const next = event.state?.view;
+      if (next === "genie" || next === "discover" || next === "orders" || next === "preferences") {
+        setView(next);
+        setMenuOpen(null);
+        setCartOpen(false);
+      } else {
+        setView("genie");
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+  useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
     loadWorkspace(true)
@@ -250,9 +265,14 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
     }
   }
   function openView(next: View) {
+    if (next !== view) window.history.pushState({ view: next }, "");
     setView(next);
     setMenuOpen(null);
     setCartOpen(false);
+  }
+  function goBack() {
+    if (window.history.state?.view && window.history.state.view !== "genie") window.history.back();
+    else openView("genie");
   }
   async function updateCity(city: string) {
     setMenuOpen(null);
@@ -374,11 +394,12 @@ export default function GenieApp({ initialWorkspace }: { initialWorkspace: Works
       <div className="flex min-h-0 flex-1">
         <main className="min-w-0 flex-1">
           {view === "genie" && <ChatPanel user={user} messages={workspace.messages} recommendations={workspace.recommendations} cartDishIds={cartDishIds} streaming={streaming} liveTrace={liveTrace} status={agentStatus} busy={busy} ready={ready} canFollowUp={!!preview && cart.items.length === 1} input={input} inputRef={textareaRef} onInput={setInput} onSend={text => void sendMessage(text)} onNewChat={newChat} onAdd={addDish} onAsk={askDish} onCancel={setCancelTarget} onPreferences={() => openView("preferences")} onBrowse={() => openView("discover")} />}
-          {view === "discover" && <DiscoverPanel user={user} cartDishIds={cartDishIds} onAdd={addDish} onAsk={askDish} onAskFor={text => void sendMessage(text)} busy={busy || !ready} />}
-          {view === "orders" && <OrdersPanel orders={workspace.orders} onAsk={() => openView("genie")} onCancel={setCancelTarget} />}
+          {view === "discover" && <DiscoverPanel user={user} cartDishIds={cartDishIds} onAdd={addDish} onAsk={askDish} onAskFor={text => void sendMessage(text)} onBack={goBack} busy={busy || !ready} />}
+          {view === "orders" && <OrdersPanel orders={workspace.orders} onAsk={() => openView("genie")} onBack={goBack} onCancel={setCancelTarget} />}
           {view === "preferences" && (
             <PreferencesPanel
               user={user}
+              onBack={goBack}
               onSaved={async next => {
                 setWorkspace(prev => ({ ...prev, user: next }));
                 try {

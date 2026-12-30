@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { Check, Eye, EyeOff, LoaderCircle, Plus, Search, Star, X } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, LoaderCircle, Plus, Search, Star, X } from "lucide-react";
 import { api } from "@/lib/client-api";
 import { ALLERGENS, CITY_DEFAULTS, DIET_LABELS } from "@/lib/cities";
 import { cities, diets, money, titleCase, type Diet, type DishMatch, type MenuResult, type OrderView, type Profile, type Restaurant, type UserView } from "@/lib/types";
@@ -27,9 +27,19 @@ function cuisinePhoto(cuisine: string, meatFree: boolean): string {
   return map[cuisine] ?? "/images/cuisines/thali.jpg";
 }
 
+function BackButton({ onBack }: { onBack?: () => void }) {
+  if (!onBack) return null;
+  return (
+    <button type="button" onClick={onBack} className="mb-4 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 -ml-2 font-semibold text-soft transition-colors hover:bg-sunken hover:text-ink">
+      <ArrowLeft size={17} />
+      Back
+    </button>
+  );
+}
+
 /* Browse */
 
-export function DiscoverPanel({ user, cartDishIds, onAdd, onAsk, onAskFor, busy }: { user: UserView; cartDishIds: Set<string>; onAdd: (dish: DishMatch) => void; onAsk: (dish: DishMatch) => void; onAskFor: (text: string) => void; busy: boolean }) {
+export function DiscoverPanel({ user, cartDishIds, onAdd, onAsk, onAskFor, onBack, busy }: { user: UserView; cartDishIds: Set<string>; onAdd: (dish: DishMatch) => void; onAsk: (dish: DishMatch) => void; onAskFor: (text: string) => void; onBack?: () => void; busy: boolean }) {
   const [query, setQuery] = useState(""), [cuisine, setCuisine] = useState("All"), [maxPrice, setMaxPrice] = useState("Any"), [topRated, setTopRated] = useState(false);
   const [tab, setTab] = useState<"dishes" | "restaurants">("dishes"), [shown, setShown] = useState(PAGE);
   const [loading, setLoading] = useState(true), [data, setData] = useState<Discovery>({ restaurants: [], dishes: [] });
@@ -84,6 +94,7 @@ export function DiscoverPanel({ user, cartDishIds, onAdd, onAsk, onAskFor, busy 
   return (
     <section aria-label="Browse food" className="thin-bar h-full overflow-y-auto">
       <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-12 sm:px-8 sm:pt-9">
+        <BackButton onBack={onBack} />
         <h1 className="text-3xl sm:text-4xl">Browse {city}</h1>
         <p className="mt-2 text-soft">Dishes that break your food rules are already left out.</p>
 
@@ -230,12 +241,13 @@ export function DiscoverPanel({ user, cartDishIds, onAdd, onAsk, onAskFor, busy 
 
 /* Orders */
 
-export function OrdersPanel({ orders, onAsk, onCancel }: { orders: OrderView[]; onAsk: () => void; onCancel: (order: OrderView) => void }) {
+export function OrdersPanel({ orders, onAsk, onBack, onCancel }: { orders: OrderView[]; onAsk: () => void; onBack?: () => void; onCancel: (order: OrderView) => void }) {
   const active = useMemo(() => orders.filter(order => !["DELIVERED", "CANCELLED"].includes(order.status)), [orders]);
   const past = useMemo(() => orders.filter(order => ["DELIVERED", "CANCELLED"].includes(order.status)), [orders]);
   return (
     <section aria-label="Your orders" className="thin-bar h-full overflow-y-auto">
       <div className="order-history mx-auto w-full max-w-3xl px-4 pt-6 pb-12 sm:px-8 sm:pt-9">
+        <BackButton onBack={onBack} />
         <h1 className="text-3xl sm:text-4xl">Your orders</h1>
         {orders.length === 0 && (
           <div className="mt-6 rounded-2xl border border-dashed border-line-strong p-6 sm:p-8">
@@ -289,7 +301,7 @@ function SettingRow({ title, note, children }: { title: string; note: string; ch
   );
 }
 
-export function PreferencesPanel({ user, onSaved }: { user: UserView; onSaved: (user: UserView) => void }) {
+export function PreferencesPanel({ user, onSaved, onBack }: { user: UserView; onSaved: (user: UserView) => void; onBack?: () => void }) {
   const [draft, setDraft] = useState<Profile>(user.profile), [saving, setSaving] = useState(false), [error, setError] = useState(""), [saved, setSaved] = useState(false);
   const [prevUser, setPrevUser] = useState(user);
   if (prevUser !== user) {
@@ -315,6 +327,7 @@ export function PreferencesPanel({ user, onSaved }: { user: UserView; onSaved: (
   return (
     <section aria-label="Food rules" className="thin-bar h-full overflow-y-auto">
       <form onSubmit={save} className="mx-auto w-full max-w-4xl px-4 pt-6 sm:px-8 sm:pt-9">
+        <BackButton onBack={onBack} />
         <h1 className="text-3xl sm:text-4xl">Your food rules</h1>
         <p className="mt-2 mb-7 max-w-[60ch] text-soft">Genie checks these on every search and again before every order. In chat you can make them stricter, never looser.</p>
 
